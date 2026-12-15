@@ -90,8 +90,8 @@ COPY --chown=${UID}:${GID} app/pebble-darkroom/ /workspace/pebble-darkroom/
 USER ${UID}:${GID}
 WORKDIR /workspace
 RUN pebble new-project pebble-test && \
-    cp -r pebble-darkroom/src pebble-test/ && \
-    cp -r pebble-darkroom/tests pebble-test/
+    cp -R pebble-darkroom/src pebble-test/ && \
+    cp -R pebble-darkroom/tests pebble-test/
 WORKDIR /workspace/pebble-test
 RUN gcc -I./tests -Isrc/c -c tests/unity.c -o unity.o && \
     gcc -I./tests -Isrc/c -c tests/test_runner.c -o test_runner.o && \
